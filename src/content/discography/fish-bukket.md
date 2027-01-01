@@ -6,7 +6,7 @@ date: ""
 tags:
   - orchestral
   - remix
-link: "/discography/sad-machine"
+link: "/discography/fish-bukket"
 ---
 
 # Fish Bukket

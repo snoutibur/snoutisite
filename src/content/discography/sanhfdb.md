@@ -5,7 +5,7 @@ order: 2
 date: ""
 tags:
   - compilation
-link: "/discography/SANH4DB"
+link: "/discography/sanhfdb"
 ---
 
-# Sad Machine (snoutibur remix)
+# SANH4DB
