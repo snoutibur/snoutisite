@@ -1,3 +1,4 @@
+import type { ImageMetadata } from "astro";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
@@ -10,7 +11,7 @@ export async function getDiscography()  {
     );
 
     // Import cover images
-    const coverModules = import.meta.glob<{ default: string }>(
+    const coverModules = import.meta.glob<{ default: ImageMetadata }>(
         "../assets/discography/*.{png,jpg,jpeg,webp}",
         { eager: true }
     );

@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getDiscography } from "../../scripts/getDiscography";
+
+export async function getStaticPaths() {
+    const entries = await getDiscography();
+    return entries.map(entry => ({
+        params: { slug: entry.slug },
+        props: { entry },
+    }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout>
+    <title slot="head">{entry.data.title} | Discography</title>
+    <main>
+        <article class="readable-width">
+            <a href="/discography/landing">← Discography</a>
+            <Content />
+            {entry.coverImage && (
+                <Image src={entry.coverImage} alt={`Cover art for ${entry.data.title}`} />
+            )}
+        </article>
+    </main>
+</BaseLayout>
+
+<style>
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
